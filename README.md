@@ -64,11 +64,12 @@ token = "PASTE_YOUR_BOT_TOKEN_HERE"
 - `discord.py`
 - `pytest`
 
-To use the `requirements.txt` file, just run `pip3 install -r requirements.txt`.
+The dependencies are managed with [uv](https://docs.astral.sh/uv/). Run `uv sync` to install them, and
+`uv run main.py` to run the bot without Docker.
 
 ## Tests
 
-From the root folder, run `python -m pytest`.
+From the root folder, run `uv run pytest`.
 
 ## Build
 

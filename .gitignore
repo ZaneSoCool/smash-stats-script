@@ -11,3 +11,4 @@ __pycache__
 !characters.db
 .mypy_cache
 .pytest_cache
+.venv
