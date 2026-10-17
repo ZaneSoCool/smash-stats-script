@@ -77,7 +77,7 @@ From the root folder, run `uv run pytest`.
 
 ## Run
 
-`docker run --rm -d smashstats`
+`docker run -d --restart unless-stopped --name smashstats smashstats`
 
 Note: Commands are published with a global `tree.sync()` on startup, which Discord can take up to an hour to
 roll out the first time.
