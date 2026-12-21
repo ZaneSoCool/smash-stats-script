@@ -9,7 +9,10 @@ def get_characters():
 def get_move_list(character: str):
     return data[character]["moves"].keys()
 
-def get_move(character: str, move: str):
+def get_all_char_data(character: str):
+    return data[character]["moves"]
+
+def get_move_field(character: str, move: str):
     return data[character]["moves"][move].keys()
 
 def get_move_data(character: str, move: str):
