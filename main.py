@@ -1,22 +1,21 @@
-from typing import List
+import json
 
-import sqlite3
-syn_conn = sqlite3.connect("databases\synonyms.db")
-char_conn = sqlite3.connect("databases\characters.db")
-
-from smashstats import moveset, database
-
-move_data_types : List[str] = ["name", "title", "image", "startup", "on_shield", "active_on", "total_frames", "landing_lag", "base_dmg", "shield_lag", "shield_stun"]
-
-def get_move(character: str, move: str):
-    return moveset.get_move_data(character, move)
-
-def get_move_list(character: str):
-    return database.get_move_list("bayonetta", char_conn)
+with open("frame_data.json", "r", encoding="utf-8") as file:
+    data = json.load(file)
 
 def get_characters():
-    return database.get_all_chars(syn_conn)
+    return data.keys()
 
-# for type in move_data_types:
-#     print(type + " = " + getattr(get_move("bayonetta", "bair1"),type))
+def get_move_list(character: str):
+    return data[character].keys()
 
+def get_move(character: str, move: str):
+    return data[character]["moves"][move].keys()
+
+def get_move_data(character: str, move: str):
+    return data[character]["moves"][move].values()
+
+def search_moves(character: str):
+    pass
+
+#print(get_move_data("bayonetta", "ftilt2"))
